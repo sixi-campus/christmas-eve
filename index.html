@@ -14,38 +14,15 @@
 <style id="sisi-critical">
 html,body{margin:0;background:#fdf4e8;min-height:100%;overflow:hidden}
 body.sisi-starting #experience{visibility:hidden!important}
-#sisi-startup{position:fixed;inset:0;z-index:10000;background:radial-gradient(ellipse at 50% 42%,#fffaf1,#f7e8d7);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;color:#8c1523;font-family:"Songti SC","STSong",serif;text-align:center}
-#sisi-startup[hidden],#sisi-startup-retry[hidden]{display:none!important}
-.sisi-startup-brand{letter-spacing:.26em;font-size:15px;color:#a16639}
-.sisi-startup-title{font-size:clamp(24px,5vw,40px);letter-spacing:.13em;font-weight:600}
-.sisi-startup-line{width:64px;height:2px;background:#e7c497;position:relative;overflow:hidden;border-radius:2px;margin:9px 0}
-.sisi-startup-line:after{content:"";position:absolute;height:100%;width:40%;background:#a0202c;animation:sisi-boot 1.3s ease-in-out infinite}
-@keyframes sisi-boot{0%{left:-40%}100%{left:100%}}
-#sisi-startup-status{margin:0;font-size:13px;color:#a16639;letter-spacing:.08em}
-#sisi-startup-retry{font-size:14px;margin-top:8px;border:1px solid #b77a50;border-radius:20px;padding:8px 16px;background:transparent;color:#8c1523}
-@media(prefers-reduced-motion:reduce){.sisi-startup-line:after{animation:none;left:30%}}
 </style>
 </head>
 <body class="sisi-starting">
-<div id="sisi-startup" role="status" aria-live="polite"><img src="./stamp.svg" width="54" height="54" alt=""><div class="sisi-startup-brand">S I s i</div><div class="sisi-startup-title">今夜，平安抵达</div><div class="sisi-startup-line"></div><p id="sisi-startup-status">正在打开平安果…</p><button id="sisi-startup-retry" hidden>重新加载</button></div>
 <script>
-(() => {
-  const boot = document.getElementById('sisi-startup');
-  const ready = () => {
-    if (!document.body.classList.contains('sisi-starting')) return;
-    document.body.classList.remove('sisi-starting');
-    boot.hidden = true;
-    document.dispatchEvent(new Event('sisi-ready'));
-  };
-  window.__sisiReady = ready;
-  const slow = () => {
-    if (boot.hidden) return;
-    document.getElementById('sisi-startup-status').textContent = '资源加载较慢，请稍等片刻。';
-    document.getElementById('sisi-startup-retry').hidden = false;
-  };
-  setTimeout(slow, 12000);
-  document.getElementById('sisi-startup-retry').addEventListener('click', () => location.reload());
-})();
+window.__sisiReady = () => {
+  if (!document.body.classList.contains('sisi-starting')) return;
+  document.body.classList.remove('sisi-starting');
+  document.dispatchEvent(new Event('sisi-ready'));
+};
 </script>
 <svg width="0" height="0" aria-hidden="true" class="library">
  <defs>
