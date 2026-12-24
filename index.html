@@ -9,10 +9,15 @@
 <link rel="icon" href="./stamp.svg">
 <link rel="preload" href="./lettering.webp" as="image">
 <link rel="preload" href="./crystal.webp" as="image" crossorigin>
-  <script type="module" crossorigin src="./index-N_OnCgUt.js"></script>
+<link rel="preload" href="./pomme.bin" as="fetch" crossorigin>
+  <script defer src="./sisi-init-v4.js" onerror="window.__sisiFallback&amp;&amp;window.__sisiFallback()"></script>
   <link rel="stylesheet" crossorigin href="./index-DsA-2hvb.css">
+<style>
+body.sisi-layout-pending #cover,body.sisi-layout-pending #stage,body.sisi-layout-pending #glints{visibility:hidden}
+body.sisi-asset-fallback .title-art image{mask:none!important}
+</style>
 </head>
-<body>
+<body class="sisi-layout-pending">
 <svg width="0" height="0" aria-hidden="true" class="library">
  <defs>
   <linearGradient id="metal" x1="0" x2="1" y2="1">
@@ -81,4 +86,28 @@
  <div id="whisper" role="status"></div>
  <div id="veil"></div>
 </main>
+<script>
+(function(){
+ var el=function(id){return document.getElementById(id)};
+ var pos=function(node,x,y,w,h){node.style.left=x+'px';node.style.top=y+'px';if(w)node.style.width=w+'px';if(h)node.style.height=h+'px'};
+ window.__sisiFallback=function(){
+  var body=document.body;
+  if(!body.classList.contains('sisi-layout-pending'))return;
+  var app=el('experience'),w=Math.max(120,app.clientWidth),h=Math.max(180,app.clientHeight),mobile=w/h<.96;
+  app.classList.toggle('portrait',mobile);
+  var n=mobile?Math.min(w*.927,h*.49):Math.min(w*.448,h*.894),r=mobile?w*.5:Math.max(w*.284,(w-Math.min(w*.45,h*.88))*.49);
+  var y=mobile?Math.max(57,Math.min(.102*h,.289*h-n*.46)):.246*h-n*.048,foot=mobile?h*(h<=620?.913:.887):h*.758;
+  pos(el('headline'),r-n*.5,y,n);pos(el('invitation'),r,foot);
+  var end=y+n*.47,scale,cx,cy;
+  if(mobile){var bottom=foot-Math.min(88,Math.max(h<=620?48:63,h*.081));scale=Math.max(.02,Math.min(w*.898/1090,(bottom-end)/1214));cx=w*.5;cy=(bottom+end+210*scale)*.5;pos(el('date'),cx-scale*352,cy-scale*556)}
+  else{scale=Math.min(w*.425/1090,h*.786/1214);cx=w*.73;cy=h*.556;pos(el('date'),r,(foot+y+n*.434)*.5-6)}
+  pos(el('apple'),cx-scale*550,cy-scale*602,scale*1100,scale*1100);
+  el('stage').style.background='url(./crystal.webp) no-repeat '+(cx-scale*614)+'px '+(cy-scale*720)+'px/'+(scale*1254)+'px';
+  body.classList.add('sisi-asset-fallback');body.classList.remove('sisi-layout-pending');
+  function retry(){if(body.classList.contains('sisi-asset-fallback'))location.reload()}
+  ['apple','enter','mail','sound'].forEach(function(id){if(!el(id).onclick)el(id).onclick=retry});
+ };
+ setTimeout(window.__sisiFallback,18000);
+})();
+</script>
 </body></html>
